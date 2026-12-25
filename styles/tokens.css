@@ -1,0 +1,54 @@
+/* --p: 0 = atardecer, 1 = amanecer. Lo controla src/stage.js */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --p: 0;
+  transition: --p 1.1s ease;
+
+  --dusk-top: #1b1740;
+  --dusk-mid: #5a2d6b;
+  --dusk-low: #e0784f;
+  --dusk-ink: #f6ead8;
+  --dusk-accent: #f4c27a;
+
+  --dawn-top: #d7c5f0;
+  --dawn-mid: #f4bfe0;
+  --dawn-low: #fdf1cf;
+  --dawn-ink: #2a1f3d;
+  --dawn-accent: #2f5d46;
+
+  --mix: calc(var(--p) * 100%);
+  /* Los colores de texto y controles cambian de golpe hacia p≈0.5 para no pasar por un gris ilegible */
+  --flip: clamp(0%, calc((var(--p) - 0.45) * 1000%), 100%);
+  --sky-top: color-mix(in oklab, var(--dusk-top), var(--dawn-top) var(--mix));
+  --sky-mid: color-mix(in oklab, var(--dusk-mid), var(--dawn-mid) var(--mix));
+  --sky-low: color-mix(in oklab, var(--dusk-low), var(--dawn-low) var(--mix));
+  --ink: color-mix(in oklab, var(--dusk-ink), var(--dawn-ink) var(--flip));
+  --accent: color-mix(in oklab, var(--dusk-accent), var(--dawn-accent) var(--flip));
+  --accent-ink: color-mix(in oklab, #24123a, #fdf6e3 var(--flip));
+  --surface: color-mix(in oklab, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.55) var(--flip));
+  --line: color-mix(in oklab, rgb(255 255 255 / 0.25), rgb(42 31 61 / 0.18) var(--flip));
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius: 1.1rem;
+  --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+/* Mientras se mantiene pulsado el botón de la ronda 3 el cielo sigue al dedo */
+:root.sky-live {
+  transition-duration: 0.18s;
+  transition-timing-function: linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :root.sky-live {
+    transition: none;
+  }
+}
